@@ -1,0 +1,23 @@
+# Worktrees (isolated workspaces, never tracked)
+.worktrees/
+
+# Build artifacts
+.build/
+build/
+*.xcodeproj
+DerivedData/
+
+# Local runtime / evidence (never commit)
+shame/
+config.json
+*.log
+
+# macOS
+.DS_Store
+
+# Local signing identity (never commit)
+scripts/signing.env
+
+# Internal planning docs (kept local, not published)
+docs/superpowers/
+
