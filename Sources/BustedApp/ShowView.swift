@@ -27,6 +27,7 @@ struct ShowView: View {
     /// When true the SwiftUI glyph intro is skipped (a real jumpscare video
     /// already played in `ShowPresenter`), so the show opens straight at `.caught`.
     let skipIntro: Bool
+    let portfolio: Bool
     @State private var phase: ShowPhase
     @State private var countdown = 5
     @State private var flash = false
@@ -35,9 +36,10 @@ struct ShowView: View {
     /// it settles and leaves nothing live for AppKit teardown.
     @State private var bam = false
 
-    init(coordinator: ShowCoordinator, skipIntro: Bool = false) {
+    init(coordinator: ShowCoordinator, skipIntro: Bool = false, portfolio: Bool = false) {
         self.coordinator = coordinator
         self.skipIntro = skipIntro
+        self.portfolio = portfolio
         _phase = State(initialValue: skipIntro ? .caught : .jumpscare)
     }
 
@@ -78,7 +80,7 @@ struct ShowView: View {
                 case .caught:
                     Text("BUSTED! 📸").font(.system(size: 96, weight: .black))
                         .foregroundStyle(.white)
-                    Text("This Mac is watching you.").font(.title).foregroundStyle(.white)
+                    Text(portfolio ? "Staged alert preview. No camera or monitoring is active." : "This Mac is watching you.").font(.title).foregroundStyle(.white)
                 case .selfDestruct:
                     Text("⚠️ SYSTEM SELF-DESTRUCT")
                         .font(.system(size: 60, weight: .heavy, design: .monospaced))
